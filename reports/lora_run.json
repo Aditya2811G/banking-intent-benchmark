@@ -1,0 +1,68 @@
+{
+  "label": "Qwen3-0.6B (LoRA)",
+  "approach": "lora",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "model_commit": null,
+  "settings": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "epochs": 5,
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "max_length": 128,
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "trainable_weights": 4666368,
+  "total_weights": 600795136,
+  "training_minutes": 12.80646722316742,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.9185000933164178,
+      "val_macro_f1": 0.8660468261128258
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.32497454832968026,
+      "val_macro_f1": 0.8992140795504081
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1236164556621023,
+      "val_macro_f1": 0.905506564381646
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.034882482732637894,
+      "val_macro_f1": 0.917666380975267
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.004788494088943819,
+      "val_macro_f1": 0.92076408879931
+    }
+  ],
+  "validation_macro_f1": 0.92076408879931,
+  "hardware": "Tesla T4",
+  "price_key": "gpu",
+  "run_at": "2026-12-29T20:30:30+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "groq": "1.7.0",
+    "google-genai": "3.12.0"
+  }
+}

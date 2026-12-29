@@ -1,0 +1,74 @@
+{
+  "label": "distilbert-base-uncased (fine-tuned)",
+  "approach": "distilbert",
+  "model_id": "distilbert/distilbert-base-uncased",
+  "model_commit": null,
+  "settings": {
+    "model_id": "distilbert/distilbert-base-uncased",
+    "epochs": 8,
+    "batch_size": 32,
+    "learning_rate": 5e-05,
+    "max_length": 128
+  },
+  "trainable_weights": 67012685,
+  "total_weights": 67012685,
+  "training_minutes": 2.4958008249600727,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.4971920471664864,
+      "val_macro_f1": 0.6103393264580653
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9888816974687238,
+      "val_macro_f1": 0.8771099014032813
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3410794457539599,
+      "val_macro_f1": 0.9098765772673209
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.16388862284151376,
+      "val_macro_f1": 0.9189098627894495
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.08254697830383237,
+      "val_macro_f1": 0.9108775697556313
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.041284985216136307,
+      "val_macro_f1": 0.9213968632802217
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.021930111387202925,
+      "val_macro_f1": 0.9214343297819779
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.014277017047853335,
+      "val_macro_f1": 0.9173424949878188
+    }
+  ],
+  "validation_macro_f1": 0.9214343297819779,
+  "hardware": "Tesla T4",
+  "price_key": "gpu",
+  "run_at": "2026-12-29T20:13:56+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "groq": "1.7.0",
+    "google-genai": "3.12.0"
+  }
+}

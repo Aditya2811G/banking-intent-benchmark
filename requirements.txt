@@ -1,0 +1,9 @@
+# For your PC (no GPU): data, baseline, API models, report. Works on Python 3.10 to 3.13.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.10.9
+PyYAML==6.0.5
+groq==1.7.0
+google-genai==2.33.0
+pytest==9.2.0
