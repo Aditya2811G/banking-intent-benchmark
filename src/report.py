@@ -19,6 +19,7 @@ def load_runs(cfg) -> list:
             continue
         meta = json.loads(path.read_text(encoding="utf-8"))
         df = pd.read_csv(REPORTS / f"{name}_predictions.csv")
+        meta["label"] = meta["label"].replace("distilbert-base-uncased", "DistilBERT")
         s, price = score(df), cfg["prices"][meta["price_key"]]
         if meta["approach"] == "prompting":
             tin, tout = df["input_tokens"].mean(), df["output_tokens"].mean()
@@ -96,7 +97,7 @@ def chart(runs, path) -> None:
                         mec="white", mew=1.5, label=label, zorder=3)
     ax.set_xscale("log")
     xs = [r["p50_ms"] for r in runs]
-    ax.set_xlim(min(xs) / 2, max(xs) * 18)
+    ax.set_xlim(min(xs) / 2, max(xs) * (18 if groups[1][3] else 4))
     low = min(r["acc_low"] for r in runs)
     ax.set_ylim(max(0, low - 0.04), 1.0)
     # API points sit close together, so their labels form one spaced column with leader lines.
@@ -129,19 +130,23 @@ def chart(runs, path) -> None:
 
 
 def cv_bullets(runs) -> list:
-    """Two bullets, only when the needed runs are complete. Numbers come from the files."""
+    """Two bullets, once the three trained models are complete. Numbers come from the files."""
     by = {r["name"]: r for r in runs}
     api = [r for r in runs if r["meta"]["approach"] == "prompting"
            and r["n"] == r["meta"]["planned_queries"]]
-    if not ({"baseline", "distilbert", "lora"} <= set(by) and len(api) == 4):
+    if not {"baseline", "distilbert", "lora"} <= set(by):
         return []
     d, lo, b = by["distilbert"], by["lora"], by["baseline"]
     top = max((d, lo), key=lambda r: r["macro_f1"])
+    second = (f"Benchmarked accuracy, latency & cost; chose DistilBERT: {lo['p50_ms'] / d['p50_ms']:.0f}x faster than "
+              f"LoRA LLM, {100 * (lo['accuracy'] - d['accuracy']):.1f} pts less accurate")
+    if len(api) == 4:
+        second = (f"Benchmarked 7 setups on accuracy, latency, cost; DistilBERT p50 {d['p50_ms']:.0f} ms "
+                  f"vs {min(r['p50_ms'] for r in api):.0f} ms for fastest LLM API")
     return [
         f"Fine-tuned DistilBERT & {lo['meta']['model_id'].split('/')[-1]} (LoRA) in PyTorch: "
         f"{top['accuracy']:.1%} acc on Banking77 vs {b['accuracy']:.1%} baseline",
-        f"Benchmarked 7 setups on accuracy, latency, cost; DistilBERT p50 {d['p50_ms']:.0f} ms "
-        f"vs {min(r['p50_ms'] for r in api):.0f} ms for fastest LLM API",
+        second,
     ]
 
 
@@ -160,7 +165,7 @@ def run(cfg) -> None:
     missing = [n for n in ORDER if n not in {r["name"] for r in runs}]
     partial = [f"{r['name']} ({r['n']}/{r['meta']['planned_queries']})" for r in runs
                if r["n"] < r["meta"].get("planned_queries", 0)]
-    todo = ("\n\n**Incomplete.** Still to run: " + ", ".join(missing + partial) + "."
+    todo = ("\n\n**In progress.** LLM API or model runs not finished yet: " + ", ".join(missing + partial) + "."
             if missing or partial else "")
     table = results_table(runs)
     chart(runs, REPORTS / "accuracy_vs_latency.png")
@@ -172,7 +177,7 @@ def run(cfg) -> None:
     bullets = cv_bullets(runs)
     print("\nCV BULLETS")
     if not bullets:
-        print("  Available once all 7 runs are complete.")
+        print("  Available once baseline, distilbert and lora are complete.")
     for b in bullets:
         print(f"  - {b}   [{len(b)} characters]")
     print("\nUpdated README.md, WRITEUP.md and reports/accuracy_vs_latency.png")
